@@ -33,7 +33,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.4</version>
+            <version>42.7.13</version>
         </dependency>
 
         <!-- ===== JasperReports 7.0.8 (igual que Jaspersoft Studio 7.0.8) ===== -->
