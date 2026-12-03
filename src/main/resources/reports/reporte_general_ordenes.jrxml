@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="reporte_general_ordenes" language="java" pageWidth="595" pageHeight="842"
+              columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <!-- ===== Estilos ===== -->
+    <style name="Base" default="true" fontName="SansSerif" fontSize="9.0"/>
+    <style name="Titulo" fontName="SansSerif" fontSize="18.0" bold="true" forecolor="#1F3864"/>
+    <style name="Encabezado" mode="Opaque" backcolor="#2F5597" forecolor="#FFFFFF"
+           fontName="SansSerif" fontSize="9.0" bold="true"/>
+    <style name="Negrita" fontName="SansSerif" fontSize="10.0" bold="true"/>
+
+    <!-- ===== Consulta ===== -->
+    <query language="sql"><![CDATA[
+SELECT o.id_orden,
+       c.nombre AS nombre_cliente,
+       o.fecha_orden,
+       o.tipo_servicio,
+       o.costo,
+       o.estado
+FROM servicios.ordenes_servicio o
+INNER JOIN servicios.clientes c ON c.id_cliente = o.id_cliente
+ORDER BY o.fecha_orden, o.id_orden
+    ]]></query>
+
+    <!-- ===== Campos (uno por columna del SELECT) ===== -->
+    <field name="id_orden" class="java.lang.Integer"/>
+    <field name="nombre_cliente" class="java.lang.String"/>
+    <field name="fecha_orden" class="java.sql.Date"/>
+    <field name="tipo_servicio" class="java.lang.String"/>
+    <field name="costo" class="java.math.BigDecimal"/>
+    <field name="estado" class="java.lang.String"/>
+
+    <!-- ===== Variable: suma de costos ===== -->
+    <variable name="V_TOTAL_COSTO" calculation="Sum" class="java.math.BigDecimal">
+        <expression><![CDATA[$F{costo}]]></expression>
+    </variable>
+
+    <!-- ===== Título ===== -->
+    <title height="60">
+        <element kind="staticText" x="0" y="0" width="555" height="30" style="Titulo"
+                 hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Reporte general de órdenes de servicio]]></text>
+        </element>
+        <element kind="textField" x="0" y="32" width="555" height="18" hTextAlign="Center">
+            <expression><![CDATA["Generado: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></expression>
+        </element>
+    </title>
+
+    <!-- ===== Encabezados de columna ===== -->
+    <columnHeader height="22">
+        <element kind="staticText" x="0" y="0" width="40" height="22" style="Encabezado" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[ID]]></text>
+        </element>
+        <element kind="staticText" x="40" y="0" width="130" height="22" style="Encabezado" vTextAlign="Middle">
+            <text><![CDATA[Cliente]]></text>
+        </element>
+        <element kind="staticText" x="170" y="0" width="65" height="22" style="Encabezado" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Fecha]]></text>
+        </element>
+        <element kind="staticText" x="235" y="0" width="190" height="22" style="Encabezado" vTextAlign="Middle">
+            <text><![CDATA[Tipo de servicio]]></text>
+        </element>
+        <element kind="staticText" x="425" y="0" width="65" height="22" style="Encabezado" hTextAlign="Right" vTextAlign="Middle">
+            <text><![CDATA[Costo]]></text>
+        </element>
+        <element kind="staticText" x="490" y="0" width="65" height="22" style="Encabezado" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Estado]]></text>
+        </element>
+    </columnHeader>
+
+    <!-- ===== Detalle: se repite por cada orden ===== -->
+    <detail>
+        <band height="20">
+            <element kind="textField" x="0" y="0" width="40" height="20" hTextAlign="Center" vTextAlign="Middle">
+                <expression><![CDATA[$F{id_orden}]]></expression>
+            </element>
+            <element kind="textField" x="40" y="0" width="130" height="20" vTextAlign="Middle">
+                <expression><![CDATA[$F{nombre_cliente}]]></expression>
+            </element>
+            <element kind="textField" x="170" y="0" width="65" height="20" hTextAlign="Center" vTextAlign="Middle" pattern="dd/MM/yyyy">
+                <expression><![CDATA[$F{fecha_orden}]]></expression>
+            </element>
+            <element kind="textField" x="235" y="0" width="190" height="20" vTextAlign="Middle">
+                <expression><![CDATA[$F{tipo_servicio}]]></expression>
+            </element>
+            <element kind="textField" x="425" y="0" width="65" height="20" hTextAlign="Right" vTextAlign="Middle" pattern="#,##0.00">
+                <expression><![CDATA[$F{costo}]]></expression>
+            </element>
+            <element kind="textField" x="490" y="0" width="65" height="20" hTextAlign="Center" vTextAlign="Middle">
+                <expression><![CDATA[$F{estado}]]></expression>
+            </element>
+            <element kind="line" x="0" y="19" width="555" height="1" forecolor="#D9D9D9"/>
+        </band>
+    </detail>
+
+    <!-- ===== Pie de página ===== -->
+    <pageFooter height="20">
+        <element kind="textField" x="0" y="0" width="555" height="20" hTextAlign="Right" vTextAlign="Middle">
+            <expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+        </element>
+    </pageFooter>
+
+    <!-- ===== Resumen: totales al final ===== -->
+    <summary height="40">
+        <element kind="line" x="0" y="5" width="555" height="1"/>
+        <element kind="textField" x="0" y="12" width="235" height="20" style="Negrita" vTextAlign="Middle">
+            <expression><![CDATA["Total de órdenes: " + $V{REPORT_COUNT}]]></expression>
+        </element>
+        <element kind="staticText" x="235" y="12" width="190" height="20" style="Negrita" hTextAlign="Right" vTextAlign="Middle">
+            <text><![CDATA[Suma de costos:]]></text>
+        </element>
+        <element kind="textField" x="425" y="12" width="65" height="20" style="Negrita" hTextAlign="Right" vTextAlign="Middle" pattern="#,##0.00">
+            <expression><![CDATA[$V{V_TOTAL_COSTO}]]></expression>
+        </element>
+    </summary>
+</jasperReport>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.serviciostecnicos.controllers.ReportesServicioController"
+      spacing="14" prefWidth="460">
+
+    <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Reportes de servicio técnico"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Separator/>
+
+    <!-- Sección 1: reporte general -->
+    <Label text="Reporte general de órdenes de servicio"
+           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <Button text="Generar reporte general" maxWidth="Infinity"
+            onAction="#onGenerarReporteGeneral"/>
+    <Separator/>
+
+    <!-- Sección 2: reporte por cliente -->
+    <Label text="Reporte de órdenes de servicio por cliente"
+           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="ID del cliente"/>
+        <TextField fx:id="txtIdCliente" promptText="Ej. 1" HBox.hgrow="ALWAYS"
+                   onAction="#onGenerarReportePorCliente"/>
+    </HBox>
+    <Button text="Generar reporte por cliente" maxWidth="Infinity"
+            onAction="#onGenerarReportePorCliente"/>
+</VBox>
