@@ -89,7 +89,7 @@ El botón **Generar reporte general** funciona sin importar el contenido del cam
 | 4 | Reporte por cliente | `1` | ✅ 4 órdenes, 4,050.00 | [04](evidencias/03_aplicacion/04_reporte_cliente_1.png) |
 | 5 | Reporte por cliente | `2` | ✅ 4 órdenes, 4,300.00 | [05](evidencias/03_aplicacion/05_reporte_cliente_2.png) |
 | 6 | Cliente sin órdenes | `6` | ✅ Alert "Sin órdenes" | [06](evidencias/03_aplicacion/06_cliente_sin_ordenes.png) |
-| 7 | Campo vacío | (vacío) | ⬜ Pendiente de captura | — |
+| 7 | Campo vacío | (vacío) | ✅ Pendiente de captura | [07](evidencias/03_aplicacion/07_campo_vacio.png) |
 | 8 | Valor no numérico | `abc` | ✅ Alert "Dato inválido" | [08](evidencias/03_aplicacion/08_no_numerico.png) |
 | 9 | Valor no positivo | `0` / `-3` | ✅ Alert "Dato inválido" | [09](evidencias/03_aplicacion/09_no_positivo.png) |
 | 10 | Cliente inexistente | `999` | ✅ Alert "Cliente no encontrado" | [10](evidencias/03_aplicacion/10_cliente_inexistente.png) |
